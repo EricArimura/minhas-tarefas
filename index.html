@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minhas tarefas</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; max-width: 512px; margin: 40px auto; padding: 0 16px; }
+  @media (max-width: 480px) { body { margin-top: 16px; } }
+  input, button { font: inherit; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; min-width: 0; min-height: 44px; padding: 8px; font-size: max(16px, 1em); }
+  button { flex-shrink: 0; min-width: 44px; min-height: 44px; padding: 8px 12px; touch-action: manipulation; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; gap: 8px; align-items: center; padding: 6px 0; }
+  li label { flex: 1; display: flex; gap: 8px; align-items: center; min-width: 0; min-height: 44px; touch-action: manipulation; }
+  li input { flex-shrink: 0; width: 22px; height: 22px; margin: 0; }
+  li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  li.done span { text-decoration: line-through; color: #666; }
+  #filters { display: flex; gap: 4px; margin-top: 16px; }
+  #filters button { flex: 1 1 0; padding: 8px 2px; border: 2px solid #767676; border-radius: 4px; background: #efefef; color: #000; }
+  #filters button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Minhas tarefas</h1>
+<form id="form">
+  <input id="text" type="text" placeholder="Nova tarefa" aria-label="Nova tarefa" autocomplete="off" enterkeyhint="done">
+  <button>Adicionar</button>
+</form>
+<p id="warning" role="alert" hidden></p>
+<div id="filters" role="group" aria-label="Filtrar tarefas">
+  <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
+  <button type="button" data-filter="pendentes" aria-pressed="false">Pendentes</button>
+  <button type="button" data-filter="concluidas" aria-pressed="false">Concluídas</button>
+</div>
+<ul id="list"></ul>
+<p id="empty" hidden></p>
+<p id="count"></p>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
